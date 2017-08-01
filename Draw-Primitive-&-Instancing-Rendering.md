@@ -22,7 +22,10 @@ glDisable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
 
 例如在 repo 的案例7:
 
-* 在绘制函数中，for loop 批量增加了 `mvp矩阵属性` `颜色属性` 并生成、绑定缓冲对象来装载属性
+在绘制函数中，for loop 批量增加了 `mvp矩阵属性` `颜色属性` 并生成、绑定缓冲对象来装载属性
+
+在更新绘制函数中, for loop 批量修改了矩阵的 `偏移量` 和 `旋转角度起始偏差`
+
 ```
 #define NUM_INSTANCES 100
    ...
@@ -48,6 +51,3 @@ glDisable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
    }
 
 ```
-
-
-* 在更新绘制函数中, for loop 批量修改了矩阵的 `偏移量` 和 `旋转角度起始偏差`
