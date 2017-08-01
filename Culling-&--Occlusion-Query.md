@@ -23,5 +23,4 @@ glEndQuery(GL_ANY_SAMPLES_PASSED);
 //等待几 frame 后再进行查询，能获得更好的性能
 //查询通过深度测试的 sample
 glGetQueryObjectuiv(queryObject,GL_QUERY_RESULT,&numSamples);
-
 ```
