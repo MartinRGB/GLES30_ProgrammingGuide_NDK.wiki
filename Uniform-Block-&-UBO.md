@@ -1,4 +1,4 @@
-## 统一变量块 (Uniform Block) 和 统一变量缓冲区对象 ( Uniform Buffer Object)
+### 统一变量块 (Uniform Block) 和 统一变量缓冲区对象 ( Uniform Buffer Object)
 
 使用 UBO 的方式可以建立缓冲区存储统一变量快数据，在统一变量块大幅更新时，**降低 API 开销**。
 
