@@ -1,10 +1,16 @@
 ### 图元的绘制以及实例化渲染
 
-1. 使用 `glDrawArrays` 方法绘制图元，如果能够提供绘制顺序索引，并且顶点不共享，那么会有性能上的提升。
+#### glDrawArrays
 
-2. 使用 `glDrawElements` 绘制三角形，在 GPU 上比 `glDrawArrays` 效率更高。
+使用 `glDrawArrays` 方法绘制图元，如果能够提供绘制顺序索引，并且顶点不共享，那么会有性能上的提升。
 
-3. 利用图元重启，在一次 `draw` 调用中渲染多个不相连的图元，能降低绘图 API 的开销。
+#### glDrawElements
+
+使用 `glDrawElements` 绘制三角形，在 GPU 上比 `glDrawArrays` 效率更高。
+
+#### 图元重启
+
+利用图元重启，在一次 `draw` 调用中渲染多个不相连的图元，能降低绘图 API 的开销。
 
 例如:
 
@@ -14,7 +20,9 @@ glEnable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
 ...
 glDisable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
 ```
-4. 几何形状实例化绘制，是高效的绘制方法，一次 API 调用 多次渲染不同属性的 一个对象，降低了 API 调用的 CPU 处理开销，API 接口如下:
+#### 实例化绘制
+
+几何形状实例化绘制，是高效的绘制方法，一次 API 调用 多次渲染不同属性的 一个对象，降低了 API 调用的 CPU 处理开销，API 接口如下:
 
 `glDrawArraysInstanced(mode,first,count,instanceCount)`
 
