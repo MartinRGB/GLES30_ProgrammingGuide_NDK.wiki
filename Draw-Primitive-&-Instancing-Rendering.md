@@ -14,7 +14,7 @@ glEnable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
 ...
 glDisable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
 ```
-4. 几何形状实例化绘制，是高效的绘制方法，一次 API 调用 多次渲染不同属性的 一个对象，降低了 API 调用的 CPU 处理开销。
+4. 几何形状实例化绘制，是高效的绘制方法，一次 API 调用 多次渲染不同属性的 一个对象，降低了 API 调用的 CPU 处理开销，API 接口如下:
 
 `glDrawArraysInstanced(mode,first,count,instanceCount)`
 
