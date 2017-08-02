@@ -54,6 +54,9 @@ userData->mvpLoc = glGetUniformLocation ( userData->programObject, "u_mvpMatrix"
 glUniformMatrix4fv ( userData->mvpLoc, 1, GL_FALSE, ( GLfloat * ) &userData->mvpMatrix.m[0][0] );
 ```
 
+注意：如果分别向 vertex 传入 modelviewMatrix 和 projectionMatrix，输出的 gl_Postion 要有先后顺序
+
+` gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );`
 
 
 
