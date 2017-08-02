@@ -10,10 +10,50 @@
 
 `gl_PointSize` 点的像素尺寸
 
+#### 顶点着色器内建 unifrom
+
 其中唯一可用的内建 unifrom 状态是窗口坐标中的深度范围，由 `gl_DepthRange` 给出
 
 ```
 struct gl_DepthRangeParameters
 {
-
+  highp float near; //near Z
+  highp float far;  //far Z
+  highp float diff; //far - near
 }
+
+uniform gl_DepthRangeParameters gl_DepthRange;
+```
+
+#### 顶点着色器中使用默认精度
+
+```
+  precision highp float;
+  precision mediump int;
+```
+
+则该类型全部使用对应精度
+
+#### 顶点着色器的常数变量使用
+
+应该声明相应的常数变量代替字面值，减少一个字面值计算多次
+
+例如:
+
+```
+  v_texcoord[0] = vec4(0.0,0.0,0.0,1.0);
+  ...
+  v_texcoord[1] = vec4(1.0,0.0,0.0,1.0);
+```
+
+这段代码可能导致对字面值 1，0，0.0,1.0 每次引用都被计入 unifrom 存储，应该替换成:
+
+```
+  const int c_zero = 0;
+  const int c_one = 1;
+  ...
+  v_texcoord[c_zero] = vec4(float(c_zero),float(c_zero),float(c_zero),float(c_one));
+  ...
+  v_texcoord[c_one] = vec4(float(c_one),float(c_zero),float(c_zero),float(c_one));
+  
+```
