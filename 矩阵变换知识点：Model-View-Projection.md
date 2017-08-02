@@ -28,7 +28,7 @@ esRotate ( &modelview, userData->angle, 1.0, 0.0, 1.0 );
 
 ```
 
-2. 第二步，将 MV 矩阵转换为屏幕中的投影矩阵,这里有一个[链接](http://www.songho.ca/opengl/gl_transform.html#example2)，非常清晰的给出了 `ModelView Matrix` 的概念。
+2. 第二步，将 MV 矩阵转换为屏幕中的投影矩阵,这里有一个[链接](http://www.songho.ca/opengl/gl_transform.html#example2)，非常清晰的给出了 `Projection Matrix` 的概念。
 
 ![](http://www.songho.ca/opengl/files/gl_transform06.png) 
 
