@@ -28,9 +28,13 @@ glGetActiveUniformBlockiv(program,blockId,GL_UNIFORM_BLOCK_DATA_SIZE, &blockSize
 
 //创建并填充缓冲区对象
 glGenBuffers(1,&bufferId);
-glBindBuffer(GL_UNIFORM_BUFFER，bufferId0;
+glBindBuffer(GL_UNIFORM_BUFFER，bufferId);
 glBufferData(GL_UNIFORM_BUFFER,blockSize,lightData,GL_DYNAMIC_DRAW);
 
 //将 统一变量快 绑定点 和缓冲区对象绑定
 glBindBufferBase(GL_UNIFORM_BUFFER,bindingPoint,buffer);
 ```
+
+更多参考:
+
+[OpenGL缓冲区对象之UBO](http://blog.csdn.net/csxiaoshui/article/details/32101977)
