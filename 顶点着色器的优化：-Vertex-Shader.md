@@ -57,3 +57,26 @@ uniform gl_DepthRangeParameters gl_DepthRange;
   v_texcoord[c_one] = vec4(float(c_one),float(c_zero),float(c_zero),float(c_one));
   
 ```
+
+#### C 语言基础知识补充
+
+**->** : 
+
+```
+//定义结构体指针，将 userData 中的值赋给 esContext
+UserData *userData = esContext->userData;
+
+...
+
+//首先 a->b 的含義是 (*a).b  ,也就是 (*userData).programObject
+userData->programObject = esLoadProgram ( vShaderStr, fShaderStr );
+```
+
+**&** :  
+
+```
+// &projection 指针指向 projection 的地址
+   esMatrixLoadIdentity ( &projection );
+   esPerspective ( &projection, 60.0f, aspect, 1.0f, 20.0f );
+```
+
