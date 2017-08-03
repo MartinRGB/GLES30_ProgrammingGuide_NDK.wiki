@@ -59,6 +59,8 @@ vec4 compute_color(vec3 normal)
 
 ```
 
+![](https://raw.githubusercontent.com/MartinRGB/GLES30_ProgrammingGuide_NDK/master/Chapter8_2_2_VertexShader_Directional_Light/art/screenshot.png)
+
 最后生成的颜色，将逐个顶点漫反射和反射颜色整合为单个颜色（computed_color)给出。实际上，要为每个光源计算环境、漫反射、反射，然后乘以材料的对应项，生成每个顶点的颜色。
 
 着色器中点积的物理意义：
