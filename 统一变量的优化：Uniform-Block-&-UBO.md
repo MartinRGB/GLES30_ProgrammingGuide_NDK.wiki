@@ -39,7 +39,7 @@ glBindBufferBase(GL_UNIFORM_BUFFER,bindingPoint,buffer);
 
 Shader 中：
 
-```c
+```glsl
 //绑定点1
 layout (binding = 0) uniform u_material { 
 vec4 material_ambient_color; 
