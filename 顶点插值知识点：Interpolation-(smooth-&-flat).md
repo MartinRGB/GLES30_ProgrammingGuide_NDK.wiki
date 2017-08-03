@@ -4,4 +4,6 @@
 
 `flat 着色` - vert 中的数值应用到 primitive 中所有的片段
 
+参考：
+
 [顶点着色器的输出是怎么插值到片段着色器的？](https://www.zhihu.com/question/63116687)
