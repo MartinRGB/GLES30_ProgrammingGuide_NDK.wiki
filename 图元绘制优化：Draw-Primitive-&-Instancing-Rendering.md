@@ -14,7 +14,7 @@
 
 例如:
 
-```
+```c
 glEnable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
 //绘制图元
 ...
@@ -34,7 +34,7 @@ glDisable(GL_PRIMITIVE_RESTART_FIXED_INDEX);
 
 在更新绘制函数中, for loop 批量修改了矩阵的 `偏移量` 和 `旋转角度起始偏差`
 
-```
+```c
 #define NUM_INSTANCES 100
    ...
    // Random color for each instance
