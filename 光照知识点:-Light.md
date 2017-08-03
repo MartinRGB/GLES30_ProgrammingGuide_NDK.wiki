@@ -36,12 +36,14 @@
 
 方向光，也叫平行光，是一个距离被照明物体无限远的光源，比如太阳光。由于距离物体无限远，所以方向光的光线都是平行的，照明方向向量是一个常量，不需要逐顶点计算。
 
+注：因为本案例中，官员和观察看着在无限远的地方放所以，半平面向量 = ||Light.xyz + (0,0,1)||
+
 ```glsl
 vec4 compute_color(vec3 normal) 
 { 
       vec4 computed_color = vec4(c_zero, c_zero, c_zero, c_zero); 
-      float ndotl;   // normal dot light direction 
-      float ndoth;   // normal dot half-plane vector 
+      float ndotl;   // 光线与法线弧度 
+      float ndoth;   // 半平面量与法线弧度
 
       ndotl = max(c_zero, dot(normal, light_direction)); 
       ndoth = max(c_zero, dot(normal, light_halfplane)); 
@@ -57,5 +59,15 @@ vec4 compute_color(vec3 normal)
 
 ```
 
+最后生成的颜色，将逐个顶点漫反射和反射颜色整合为单个颜色（computed_color)给出。实际上，要为每个光源计算环境、漫反射、反射，然后乘以材料的对应项，生成每个顶点的颜色。
 
+着色器中点积的物理意义：
+
+```
+点积得到数值（弧度，可以转为角度）
+
+两个向量之间的夹角= dot（a，b）=arccos(a·b / (|a|·|b|))
+
+通过点积得到两个向量之间的夹角，通过点积的正负值，可以判断两个向量的方向关系。如果为正，即>0，他们夹角为（0，π/2）。如果为负，夹角为（π/2,π）。
+```
 
