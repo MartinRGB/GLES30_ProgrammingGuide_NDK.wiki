@@ -4,6 +4,6 @@
 
 一旦完成了 Shader 的编译，实际上可以释放了
 
-```
+```c
 void glReleaseShaderCompiler (void)
 ```
