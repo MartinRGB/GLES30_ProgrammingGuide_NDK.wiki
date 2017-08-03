@@ -8,7 +8,7 @@
 
 一个 UBO 构建的案例如下:
 
-```
+```c
 GLuint blockId,bufferId;
 GLint blockSize;
 GLuint bindingPoint = 1;
@@ -39,7 +39,7 @@ glBindBufferBase(GL_UNIFORM_BUFFER,bindingPoint,buffer);
 
 Shader 中：
 
-```
+```c
 //绑定点1
 layout (binding = 0) uniform u_material { 
 vec4 material_ambient_color; 
@@ -58,7 +58,7 @@ vec4 light_specular_color;
 ...
 ```
 在 `main.c` 中
-```
+```c
 typedef struct
 {
    // material uniform block
