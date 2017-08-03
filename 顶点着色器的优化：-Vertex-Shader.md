@@ -15,14 +15,14 @@
 其中唯一可用的内建 unifrom 状态是窗口坐标中的深度范围，由 `gl_DepthRange` 给出
 
 ```glsl
-struct gl_DepthRangeParameters
-{
-  highp float near; //near Z
-  highp float far;  //far Z
-  highp float diff; //far - near
-}
+  struct gl_DepthRangeParameters
+  {
+    highp float near; //near Z
+    highp float far;  //far Z
+    highp float diff; //far - near
+  }
 
-uniform gl_DepthRangeParameters gl_DepthRange;
+  uniform gl_DepthRangeParameters gl_DepthRange;
 ```
 
 #### 顶点着色器中使用默认精度
