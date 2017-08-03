@@ -14,7 +14,7 @@
 
 使用方法:
 
-```
+```c
 glBeginQuery(GL_ANY_SAMPLES_PASSED,queryObject);
 //绘制图元
 ...
