@@ -18,15 +18,44 @@
 
 镜面反射光照颜色 = pow(dot(R, V), 光照颜色
 
+参考:
+
+[Basic Lighting](https://learnopengl.com/#!Lighting/Basic-Lighting)
+
 **镜面反射-BlinnPhong**
 
 ![](http://upload-images.jianshu.io/upload_images/2841821-a0fa2844bb0c2c8d.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
 
 镜面反射光照颜色 = pow(dot(H, N), 光照颜色)
 
+参考：
+
+[Blinn–Phong shading model](https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_shading_model)
+
 **平行光-Directional Light**: 参考 8.2.2
 
 方向光，也叫平行光，是一个距离被照明物体无限远的光源，比如太阳光。由于距离物体无限远，所以方向光的光线都是平行的，照明方向向量是一个常量，不需要逐顶点计算。
+
+```glsl
+vec4 compute_color(vec3 normal) 
+{ 
+      vec4 computed_color = vec4(c_zero, c_zero, c_zero, c_zero); 
+      float ndotl;   // normal dot light direction 
+      float ndoth;   // normal dot half-plane vector 
+
+      ndotl = max(c_zero, dot(normal, light_direction)); 
+      ndoth = max(c_zero, dot(normal, light_halfplane)); 
+
+      computed_color += (light_ambient_color * material_ambient_color); 
+      computed_color += (ndotl * light_diffuse_color * material_diffuse_color); 
+
+      if (ndoth > c_zero) { 
+      computed_color += (pow(ndoth, material_specular_exponent) * material_specular_color * light_specular_color); 
+      } 
+      return computed_color; 
+} 
+
+```
 
 
 
