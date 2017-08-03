@@ -14,7 +14,7 @@
 
 **视图矩阵** : 将世界坐标转换为摄像机坐标 （眼睛坐标）
 
-```
+```c
 ESMatrix modelview;
 
 // 在modelView矩阵中加载一个单位矩阵
@@ -34,7 +34,7 @@ esRotate ( &modelview, userData->angle, 1.0, 0.0, 1.0 );
 
 **投影矩阵** ： 将眼睛坐标转换为裁剪坐标 
  
-```
+```c
 ESMatrix projection;
 // 计算窗口高宽比
 aspect = ( GLfloat ) esContext->width / ( GLfloat ) esContext->height;
