@@ -14,7 +14,7 @@
 
 其中唯一可用的内建 unifrom 状态是窗口坐标中的深度范围，由 `gl_DepthRange` 给出
 
-```
+```glsl
 struct gl_DepthRangeParameters
 {
   highp float near; //near Z
@@ -27,7 +27,7 @@ uniform gl_DepthRangeParameters gl_DepthRange;
 
 #### 顶点着色器中使用默认精度
 
-```
+```glsl
   precision highp float;
   precision mediump int;
 ```
@@ -40,7 +40,7 @@ uniform gl_DepthRangeParameters gl_DepthRange;
 
 例如:
 
-```
+```glsl
   v_texcoord[0] = vec4(0.0,0.0,0.0,1.0);
   ...
   v_texcoord[1] = vec4(1.0,0.0,0.0,1.0);
@@ -48,7 +48,7 @@ uniform gl_DepthRangeParameters gl_DepthRange;
 
 这段代码可能导致对字面值 1，0，0.0,1.0 每次引用都被计入 unifrom 存储，应该替换成:
 
-```
+```glsl
   const int c_zero = 0;
   const int c_one = 1;
   ...
@@ -62,20 +62,20 @@ uniform gl_DepthRangeParameters gl_DepthRange;
 
 **->** : 
 
-```
-//定义结构体指针，将 userData 中的值赋给 esContext
-UserData *userData = esContext->userData;
+```c
+   //定义结构体指针，将 userData 中的值赋给 esContext
+   UserData *userData = esContext->userData;
 
 ...
 
-//首先 a->b 的含義是 (*a).b  ,也就是 (*userData).programObject
-userData->programObject = esLoadProgram ( vShaderStr, fShaderStr );
+   //首先 a->b 的含義是 (*a).b  ,也就是 (*userData).programObject
+   userData->programObject = esLoadProgram ( vShaderStr, fShaderStr );
 ```
 
 **&** :  
 
-```
-// &projection 指针指向 projection 的地址
+```c
+   //&projection 指针指向 projection 的地址
    esMatrixLoadIdentity ( &projection );
    esPerspective ( &projection, 60.0f, aspect, 1.0f, 20.0f );
 ```
