@@ -79,3 +79,109 @@ vec4 compute_color(vec3 normal)
 
 ![](https://www.tomdalling.com/images/posts/modern-opengl-08/cone-direction-angle.jpg)
 ![](https://raw.githubusercontent.com/MartinRGB/GLES30_ProgrammingGuide_NDK/master/Chapter8_2_3_VertexShader_SpotLight/art/screenshot.png)
+
+聚光灯兼具位置和方向，所以兼具**光线距离衰减**和**照明中心距离衰减**
+
+
+1. 与光锥中轴形成的 不同角度光射线 **VPlight** 和 **spot-direction** 点乘得出
+
+聚光灯的光线距离衰减公式：
+
+`距离衰减 = 1/(k0 + k1*||VPlight|| + k2*||VPlight||`
+
+2. 光线的强度根据 **与光锥中心所形成的角度** 得出的 **点截止因子** 进行衰减，点截止因子在 spot-direction 给出的方向上为1.0，根据 spot-cutoff-angle 给出的角度，按距离衰减公式，衰减为0
+
+
+
+```glsl
+#version 320 es
+
+layout (binding = 1) uniform u_light
+{
+    vec4 light_position;
+    vec4 light_ambient_color;
+    vec4 light_diffuse_color;
+    vec4 light_specular_color;
+    vec3 light_spot_direction; //规范化点方向向量
+    vec3 light_attenuation_factors; //距离衰减因子 k0 k1 k2
+    float light_spot_exponent; //用于计算点截止因子的聚光灯指数
+    float light_spot_cutoff_angle; //聚光灯截止角度
+};
+
+layout (binding = 0) uniform u_material
+{
+    vec4 material_ambient_color;
+    vec4 material_diffuse_color;
+    vec4 material_specular_color;
+    float material_specular_exponent;
+};
+
+uniform mat4 u_mvpMatrix;
+uniform mat3 u_mvMatrix;
+uniform bool light_compute_distance_attenuation;
+
+const float c_zero = 0.0;
+const float c_one = 1.0;
+
+vec4 spot_light_color (vec3 normal, vec4 position)
+{
+    vec4 computed_color = vec4 (c_zero, c_zero, c_zero, c_zero);
+
+    vec3 lightDir; //束光的光线方向
+    vec3 halfplane;
+    float NdotL, NdotH; //法线与光线方向弧度
+    float att_factor; //法线与光线出入射半量角弧度
+
+    att_factor = c_one;
+
+    //通过向量的相减，得到各个光束，与顶点位置的向量，也就是方向
+    lightDir = light_position.xyz - position.xyz;
+
+    //### 光线距离衰减公式
+    if (light_compute_distance_attenuation) {
+        vec3 att_dist; 
+        att_dist.x = 1;
+        att_dist.z = dot (lightDir, lightDir);
+        att_dist.y = sqrt(att_dist.z);    
+        att_factor = c_one / dot(att_dist, light_attenuation_factors);
+   }
+
+    ／／
+    lightDir = normalize (lightDir);
+
+    //### 照明中心距离衰减
+    if (light_spot_cutoff_angle < 180.0) {
+        float spot_factor = dot (-lightDir, light_spot_direction);
+        if (spot_factor >= cos(radians(light.spot_cutoff_angle)) )
+            spot_factor = pow (spot_factor, light_spot_exponent);
+        else
+            spot_factor = c_zero;
+
+        att_factor *= spot_factor;
+    }
+
+    if (att_factor > c_zero) {
+        computed_color += light_ambient_color * material_ambient_color;
+
+       NdotL = max(c_zero, dot(normal, lightDir));
+        computed_color += NdotL * light_diffuse_color * material_diffuse_color;
+
+        halfplane = normailze (lightDir + vec3(c_zero, c_zero, c_one));
+        NdotH = dot (normal, halfplane);
+        if (NdotH > c_zero) {
+            computed_color += pow (NdotH, material_specular_exponent) * material_specular_color * light_specular_color;
+       }
+
+        computed_color *= att_factor;
+   }
+
+    return computed_color;
+}
+
+void main()                                 
+{                                           
+   gl_Position = u_mvpMatrix * a_position;  
+   v_color = spot_light_color(normalize(u_mvMatrix * a_normal), u_mvpMatrix * a_position);         
+}                           
+
+```
