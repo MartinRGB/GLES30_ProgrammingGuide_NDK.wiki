@@ -75,3 +75,6 @@ vec4 compute_color(vec3 normal)
 通过点积得到两个向量之间的夹角，通过点积的正负值，可以判断两个向量的方向关系。如果为正，即>0，他们夹角为（0，π/2）。如果为负，夹角为（π/2,π）。
 ```
 
+**聚光-SpotLight**
+
+![](https://www.tomdalling.com/images/posts/modern-opengl-08/cone-direction-angle.jpg)
