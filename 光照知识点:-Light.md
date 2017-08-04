@@ -34,7 +34,7 @@
 
 **平行光-Directional Light**: 参考 8.2.2
 
-![]https://www.tomdalling.com/images/posts/modern-opengl-08/directional-light.jpg
+![](https://www.tomdalling.com/images/posts/modern-opengl-08/directional-light.jpg)
 
 方向光，也叫平行光，是一个距离被照明物体无限远的光源，比如太阳光。由于距离物体无限远，所以方向光的光线都是平行的，照明方向向量是一个常量，不需要逐顶点计算。
 
