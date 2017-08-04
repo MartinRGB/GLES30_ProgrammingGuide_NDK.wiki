@@ -78,4 +78,4 @@ vec4 compute_color(vec3 normal)
 **简易顶点聚光-SpotLight** 参考 8.2.3
 
 ![](https://www.tomdalling.com/images/posts/modern-opengl-08/cone-direction-angle.jpg)
-![](https://raw.githubusercontent.com/MartinRGB/GLES30_ProgrammingGuide_NDK/master/Chapter8_2_2_VertexShader_SpotLight/art/screenshot.png)
+![](https://raw.githubusercontent.com/MartinRGB/GLES30_ProgrammingGuide_NDK/master/Chapter8_2_3_VertexShader_SpotLight/art/screenshot.png)
