@@ -80,7 +80,7 @@ vec4 compute_color(vec3 normal)
 ![](https://www.tomdalling.com/images/posts/modern-opengl-08/cone-direction-angle.jpg)
 ![](https://raw.githubusercontent.com/MartinRGB/GLES30_ProgrammingGuide_NDK/master/Chapter8_2_3_VertexShader_SpotLight/art/screenshot.png)
 
-聚光灯兼具位置和方向，所以兼具**光线距离衰减**和**照明中心距离衰减**
+聚光灯兼具位置和方向，所以兼具**光线距离衰减**和**光轴中心角度衰减**
 
 
 1.**光线距离衰减**: 与光锥中轴形成的 不同角度光射线 **VPlight** 和 **spot-direction** 点乘得出
@@ -89,7 +89,12 @@ vec4 compute_color(vec3 normal)
 
 `距离衰减 = 1/(k0 + k1*||VPlight|| + k2*||VPlight||`
 
-2.**照明中心距离衰减**: 光线的强度根据 **与光锥中心所形成的角度** 得出的 **点截止因子** 进行衰减，点截止因子在 spot-direction 给出的方向上为1.0，根据 spot-cutoff-angle 给出的角度，按距离衰减公式，衰减为0
+
+![](https://imdoingitwrong.files.wordpress.com/2012/01/light_attenuation_montecarlo.png)
+参考：
+[Light attenuation](https://imdoingitwrong.wordpress.com/2011/01/31/light-attenuation/)
+
+2.**光轴中心角度衰减**: 光线的强度根据 **与光锥中心所形成的角度** 得出的 **点截止因子** 进行衰减，点截止因子在 spot-direction 给出的方向上为1.0，根据 spot-cutoff-angle 给出的角度，按距离衰减公式，衰减为0
 
 
 
@@ -127,17 +132,17 @@ vec4 spot_light_color (vec3 normal, vec4 position)
 {
     vec4 computed_color = vec4 (c_zero, c_zero, c_zero, c_zero);
 
-    vec3 lightDir; //束光的光线方向
+    vec3 lightDir; //光轴中心
     vec3 halfplane;
     float NdotL, NdotH; //法线与光线方向弧度
     float att_factor; //法线与光线出入射半量角弧度
 
     att_factor = c_one;
 
-    //通过向量的相减，得到各个光束，与顶点位置的向量，也就是方向
+    //通过向量的相减，得到光轴中心到顶点位置的方向向量，也就是方向
     lightDir = light_position.xyz - position.xyz;
 
-    //### 光线距离衰减公式
+    //### 距离衰减，参照公式
     if (light_compute_distance_attenuation) {
         vec3 att_dist; 
         att_dist.x = 1;
@@ -146,32 +151,39 @@ vec4 spot_light_color (vec3 normal, vec4 position)
         att_factor = c_one / dot(att_dist, light_attenuation_factors);
    }
 
-    ／／
+    // 各个光线距离衰减计算完成后，归一化向量
     lightDir = normalize (lightDir);
 
-    //### 照明中心距离衰减
+    //### 光束角度衰减
     if (light_spot_cutoff_angle < 180.0) {
+        //计算光束与光锥中轴的角度
         float spot_factor = dot (-lightDir, light_spot_direction);
+        //如果角度大于了聚光灯截止角度，衰减
         if (spot_factor >= cos(radians(light.spot_cutoff_angle)) )
             spot_factor = pow (spot_factor, light_spot_exponent);
+        //否则不衰减
         else
             spot_factor = c_zero;
-
+        //综合距离衰减和光束角度衰减
         att_factor *= spot_factor;
     }
 
     if (att_factor > c_zero) {
+        //综合光的环境色，和材质的环境色
         computed_color += light_ambient_color * material_ambient_color;
-
-       NdotL = max(c_zero, dot(normal, lightDir));
+        //计算从光轴中心的入射方向与法线的弧度
+        NdotL = max(c_zero, dot(normal, lightDir));
+        //综合光的漫反射色，和材质的漫反射色
         computed_color += NdotL * light_diffuse_color * material_diffuse_color;
-
         halfplane = normailze (lightDir + vec3(c_zero, c_zero, c_one));
+        //计算从光轴中心的 入射方向与反射方向中心 与法线的弧度
         NdotH = dot (normal, halfplane);
+        //如果 halfplane 没有与法线重合，那么发生了反射
         if (NdotH > c_zero) {
+            //综合光的反射色，和材质的反射色
             computed_color += pow (NdotH, material_specular_exponent) * material_specular_color * light_specular_color;
        }
-
+        //最后，让光的颜色结合 光轴轴心角度衰减 以及 光线距离衰减
         computed_color *= att_factor;
    }
 
