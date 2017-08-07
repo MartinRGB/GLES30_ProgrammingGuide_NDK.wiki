@@ -6,3 +6,7 @@ A Tangent vector is typically regarded as one vector that exists within the surf
 
 The concept of a Binormal vector is a bit more complex; in computer graphics, it generally refers to a Bitangent vector (reference here), which is effectively the "other" tangent vector for the surface, which is orthogonal to both the Normal vector and the chosen Tangent vector.
 ![](https://i.stack.imgur.com/tAQNN.png)
+
+[How to calculate Tangent and Binormal?](https://stackoverflow.com/questions/5255806/how-to-calculate-tangent-and-binormal)
+
+[How to calculate Tangent, Binormal, Normal vectors? Thanks!](https://www.gamedev.net/forums/topic/571707-how-to-calculate-tangent-binormal-normal-vectors-thanks/)
