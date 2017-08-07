@@ -17,3 +17,27 @@ The concept of a Binormal vector is a bit more complex; in computer graphics, it
 [How to calculate Tangent, Binormal, Normal vectors? Thanks!](https://www.gamedev.net/forums/topic/571707-how-to-calculate-tangent-binormal-normal-vectors-thanks/)
 
 [Simple Bumpmapping](http://www.paulsprojects.net/tutorials/simplebump/simplebump.html)
+
+Explain 2:
+
+First, the tangent and bitangent both need to be perpendicular to the normal. Second, they define the interpretation of the values in the normal map, so their rotations about the normal need to be correct. Which usually means that they should be the partial derivatives of the surface with respect to texture coordinates, i.e. T=∂v/∂s, B=∂v/∂t, with N=T×B.
+
+To find T and B, start with
+T' = ∂v/∂s = ∂v/∂b*∂b/∂s + ∂v/∂c*∂c/∂s
+B' = ∂v/∂t = ∂v/∂b*∂b/∂t + ∂v/∂c*∂c/∂t
+
+If the vertex coordinates are va, vb and vc, with va being the vertex corresponding to N, then
+∂v/∂b = vb - va
+∂v/∂c = vc - va
+
+For the texture coordinates, construct the matrix
+[sb-sa sc-sa]
+[tb-ta tc-ta]
+
+and invert it, to get
+[∂b/∂s ∂b/∂t]
+[∂c/∂s ∂c/∂t]
+
+which can then be used to calculate B' or T'.
+
+At this point, B', T' and N probably won't be perpendicular, so calculate T=B'×N and B=N×T.
