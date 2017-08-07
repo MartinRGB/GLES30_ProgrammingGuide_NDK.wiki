@@ -1,5 +1,6 @@
 参考
-[Android Lesson Three: Moving to Per-Fragment Lighting](http://www.learnopengles.com/tag/per-fragment-lighting/)
+
+### [Android Lesson Three: Moving to Per-Fragment Lighting](http://www.learnopengles.com/tag/per-fragment-lighting/)
 
 
 Vertex:
@@ -67,7 +68,7 @@ void main()
 }
 ```
 
-[perfrag_light](http://shaderfrog.com/app/view/1665)
+### [perfrag_light](http://shaderfrog.com/app/view/1665)
 
 Vertex
 ```glsl
