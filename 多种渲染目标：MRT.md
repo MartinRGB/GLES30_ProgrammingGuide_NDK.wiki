@@ -135,7 +135,7 @@ void Draw ( ESContext *esContext )
 
 
 
-5.fragment中声明和使用多个着色器输出 例如 fragData0~fragData3分别复制到绘图缓冲区0~3
+5.fragment中声明和使用多个着色器输出 例如 fragData0 ~ fragData3 分别复制到绘图缓冲区 0 ~ 3
 
 ```glsl
    char fShaderStr[] =
