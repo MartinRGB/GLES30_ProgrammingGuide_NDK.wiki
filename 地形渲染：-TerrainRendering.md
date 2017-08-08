@@ -1,4 +1,5 @@
-参考：
+Wiki参考 - [OpenGL terrain renderer: rendering the terrain mesh](https://blogs.igalia.com/itoral/2016/10/13/opengl-terrain-renderer-rendering-the-terrain-mesh/)
+
 ![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/Chapter14_9_TerrainRendering/art/2017-08-09%2001_42_01.gif?raw=true)
 
 地形渲染的步骤：
@@ -145,7 +146,3 @@ void main()
    gl_Position = u_mvpMatrix * v_position;           
 }                                                    
 ```
-
-
-
-[OpenGL terrain renderer: rendering the terrain mesh](https://blogs.igalia.com/itoral/2016/10/13/opengl-terrain-renderer-rendering-the-terrain-mesh/)
