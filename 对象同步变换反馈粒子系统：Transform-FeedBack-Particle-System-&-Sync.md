@@ -167,3 +167,97 @@ Particle particleData[ NUM_PARTICLES ];
    // 生成完成后，更替 index
    userData->curSrcIndex = ( userData->curSrcIndex + 1 ) % 2;
 ```
+
+然后再 update 方法中进行生成更新
+
+#### 4.粒子绘制过程
+
+等待同步对象生成的完成，然后采用标准绘制流程
+
+```c
+
+   // 阻塞GL服务器端，直到变换反馈完成 Block the GL server until transform feedback results are completed
+   glWaitSync ( userData->emitSync, 0, GL_TIMEOUT_IGNORED );
+   glDeleteSync ( userData->emitSync );
+
+   // ### 标准绘制流程 
+   ...
+```
+
+### 5.着色器分析
+
+**生成部分**
+
+vert:
+
+每当粒子寿命到期，着色器将其作为新活跃粒子的潜在候选，此着色器为粒子随机生成属性
+
+```glsl
+//根据传入的 3D noise texture，通过 gl_VertexID 内建变量 为每个粒子选择不同的纹理坐标
+float randomValue( inout float seed )                               
+{                                                                   
+   float vertexId = float( gl_VertexID ) / float( NUM_PARTICLES );  
+   vec3 texCoord = vec3( u_time, vertexId, seed );                  
+   seed += 0.1;                                                     
+   return texture( s_noiseTex, texCoord ).r;                        
+}                                                                   
+void main()                                                         
+{                                                                   
+  float seed = u_time;                                              
+  float lifetime = a_curtime - u_time;
+  //随机生成速度，设置变换反馈的输出变量                              
+  if( lifetime <= 0.0 && randomValue(seed) < u_emissionRate )       
+  {                                                                 
+     v_position = vec2( 0.0, -1.0 );                                
+     v_velocity = vec2( randomValue(seed) * 2.0 - 1.00,             
+                        randomValue(seed) * 1.4 + 1.0 );            
+     v_size = randomValue(seed) * 20.0 + 60.0;                      
+     v_curtime = u_time;                                            
+     v_lifetime = 2.0;                                              
+  }                                                                 
+  else                                                              
+  {                                                                 
+     v_position = a_position;                                       
+     v_velocity = a_velocity;                                       
+     v_size = a_size;                                               
+     v_curtime = a_curtime;                                         
+     v_lifetime = a_lifetime;                                       
+  }                                                                 
+  gl_Position = vec4( v_position, 0.0, 1.0 );                       
+}                                                                   
+```
+
+frag:
+
+设置纯色白色
+
+**绘制部分**
+
+vert:
+
+粒子的年龄根据生成时，属性中保存的时间戳计算，速度和位置据此更新
+
+```glsl
+void main()                                                         
+{                                                                   
+  float deltaTime = u_time - a_curtime;                             
+  if ( deltaTime <= a_lifetime )                                    
+  {                                                                 
+     vec2 velocity = a_velocity + deltaTime * u_acceleration;       
+     vec2 position = a_position + deltaTime * velocity;             
+     gl_Position = vec4( position, 0.0, 1.0 );                      
+     gl_PointSize = a_size * ( 1.0 - deltaTime / a_lifetime );      
+  }                                                                 
+  else                                                              
+  {                                                                 
+     gl_Position = vec4( -1000, -1000, 0, 0 );                      
+     gl_PointSize = 0.0;                                            
+  }                                                                 
+};
+```
+
+frag:
+
+设置texture和颜色
+
+
