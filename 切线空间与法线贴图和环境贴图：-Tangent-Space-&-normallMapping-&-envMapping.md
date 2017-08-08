@@ -113,3 +113,55 @@ void main(){
     gl_FragColor = baseColor/2. + (ambient + diffuse + specular)/2.0;
 }
 ```
+
+### 环境贴图
+
+将照明向量保存在世界空间，而不是切线空间中，因为要利用世界空间反射量来 从 textureCube 中读取图像。
+
+```glsl
+void main(){
+    // 将光线坐标转换为世界坐标，然后计算到顶点距离
+    vec3 lightPositionWorld = (modelViewMatrix * vec4(u_lightPosition,1.0)).xyz;
+    vec3 lightDirectionWorld = lightPositionWorld - position;
+    
+    v_lightDirection = lightDirectionWorld;
+    
+    v_normal = normalize( normal );
+    v_tangent = normalize( tangent.xyz );
+    v_bitangent = normalize( cross( v_normal, v_tangent ) * tangent.w );
+    v_texcoord = vUv;
+    vUv = uv.xy;
+    
+    gl_Position = u_mvpMatrix * vec4(position,1.0);
+}
+```
+
+Frag:
+
+```glsl
+void main(){
+    // 获取基础贴图
+    vec4 baseColor = texture2D(s_baseMap,vUv);
+    
+    // 从法线贴图中获取切线空间
+    vec3 normal = texture2D(s_bumpMap,vUv).xyz;
+    normal = normalize(normal*2. -1.);
+    
+    // 将法线量转换到世界空间
+    mat3 tangentToWorldMat = mat3(v_tangent,v_bitangent,v_normal);
+    
+    normal = normalize(tangentToWorldMat * normal);
+    
+    vec3 lightDirection = normalize(v_lightDirection);
+    
+    // 计算光线和法线的夹角
+    float nDotL = dot(normal,lightDirection);
+    
+    // 计算反射向量
+    vec3 reflection = (2. * normal * nDotL) - lightDirection;
+    
+    vec4 envColor = textureCube(s_envMap,reflection);
+    
+    gl_FragColor = 0.5*baseColor + envColor;
+}
+```
