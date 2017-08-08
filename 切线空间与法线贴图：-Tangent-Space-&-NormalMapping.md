@@ -46,6 +46,8 @@ At this point, B', T' and N probably won't be perpendicular, so calculate T=B'×
 
 ### 法线贴图
 
+![](https://learnopengl.com/img/advanced-lighting/normal_mapping_normal_map.png)
+
 利用法线贴图存储纹理法线，能够提升效率并获取更多细节，法线贴图中，颜色通道(r,g,b)对应着切线空间中的（t,b,n)，从而计算光照。
 
 Vert:
