@@ -18,6 +18,8 @@ The concept of a Binormal vector is a bit more complex; in computer graphics, it
 
 [Simple Bumpmapping](http://www.paulsprojects.net/tutorials/simplebump/simplebump.html)
 
+[how to get tangent of vertex normal?](https://www.opengl.org/discussion_boards/showthread.php/199229-how-to-get-tangent-of-vertex-normal)
+
 Explain 2:
 
 First, the tangent and bitangent both need to be perpendicular to the normal. Second, they define the interpretation of the values in the normal map, so their rotations about the normal need to be correct. Which usually means that they should be the partial derivatives of the surface with respect to texture coordinates, i.e. T=∂v/∂s, B=∂v/∂t, with N=T×B.
