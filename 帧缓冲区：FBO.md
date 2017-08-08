@@ -13,13 +13,12 @@
    glGenTextures ( 4, &userData->textureID );
    glBindTexture ( GL_TEXTURE_2D, userData->textureID );
 
-      glTexImage2D ( GL_TEXTURE_2D, 0, GL_RGBA, 
-                     userData->textureWidth, userData->textureHeight, 
-                     0, GL_RGBA, GL_UNSIGNED_BYTE, NULL );
-      // Set the filtering mode
-      glTexParameteri ( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST );
-      glTexParameteri ( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST );
-      glFramebufferTexture2D ( GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, 
+   glTexImage2D ( GL_TEXTURE_2D, 0, GL_RGBA,userData->textureWidth, userData->textureHeight, 
+                  0, GL_RGBA, GL_UNSIGNED_BYTE, NULL );
+   // Set the filtering mode
+   glTexParameteri ( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST );
+   glTexParameteri ( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST );
+   glFramebufferTexture2D ( GL_DRAW_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, 
                                GL_TEXTURE_2D, userData->colorTexId[i], 0 );
 
    glDrawBuffers ( 4, attachments );
