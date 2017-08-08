@@ -92,7 +92,7 @@ typedef struct
 
 ```
 
-然后 Draw() 中设置 attribute和 uniform。
+然后 Draw() 中设置 attribute和 uniform。本粒子中，顶点数组数值从不改变，因此要使用顶点缓冲区，**能降低顶点带宽**。
 
 GLSL 中的动画解析:
 
