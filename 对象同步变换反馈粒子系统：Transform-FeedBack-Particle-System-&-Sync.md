@@ -6,7 +6,7 @@
 
 变换反馈允许顶点着色器的输出保存在 VBO 中，可以做到，一个 VBO 准备生成，另外一个 VBO 区域绘制，需要 2 组着色器
 
-### 粒子系统中国年的综合运用
+### 粒子系统中的综合运用
 
 这个案例中的构思是：分配两个 VBO 保存粒子数据，算法在两个 VBO 中切换，步骤如下：
 
@@ -20,5 +20,140 @@
 
 5.粒子渲染到 FBO
 
-6.下一帧中国年，I/O VBO 进行交换。
+6.下一帧中，I/O VBO 进行交换。
 
+下面为工程中的流程简单分析
+
+
+
+#### 粒子的生成的初始化
+
+粒子生成部分，利用传入的 3D 噪音生成随机数值，设置速度、位置、大小、当前时间、寿命，并设置为变换反馈属性，注意：输出变量必须在**链接程序对象之前标记为用于变量反馈**
+
+```c
+   UserData *userData = esContext->userData;
+   ...
+
+   userData->emitProgramObject = esLoadProgram ( vShaderStr, fShaderStr );
+
+   {
+      // 用于变换反馈的变量
+      const char *feedbackVaryings[5] =
+      {
+         "v_position",
+         "v_velocity",
+         "v_size",
+         "v_curtime",
+         "v_lifetime"
+      };
+
+      // 将顶点着色器的输出作为变换反馈的变量，GL_INTERLEAVED_ATTRIBS制定了输出变量在缓冲区对象中交叉存取
+      glTransformFeedbackVaryings ( userData->emitProgramObject, 
+                                    5, 
+                                    feedbackVaryings, 
+                                    GL_INTERLEAVED_ATTRIBS );
+
+      // 设置完变换反馈后，链接到程序对象
+      glLinkProgram ( userData->emitProgramObject );
+
+      // Get the uniform locations - this also needs to happen after glLinkProgram is called again so
+      // that the uniforms that output to varyings are active
+      ...
+   }
+```
+
+#### 粒子绘制初始化
+
+完成粒子绘制部分，初始化变换反馈 index，初始化粒子所有属性，读取粒子的材质图，读取 3D 噪音作为随机量，并且创建两块 FBO
+
+```c
+Particle particleData[ NUM_PARTICLES ];
+   UserData *userData = ( UserData * ) esContext->userData;
+   int i;
+   
+   // Write Shader Code Here
+
+   InitEmitParticles ( esContext );
+
+   // Load the shaders and get a linked program object
+   userData->drawProgramObject = esLoadProgram ( vShaderStr, fShaderStr );
+
+   // Get the uniform locations
+   ...
+
+   userData->time = 0.0f;
+   //初始化当前缓冲区 index 为 0
+   userData->curSrcIndex = 0;
+
+   glClearColor ( 0.0f, 0.0f, 0.0f, 0.0f );
+
+   userData->textureId = LoadTexture ( esContext->platformData, "smoke.tga" );
+
+   ...
+
+   // 生成一段 3D 噪音图像，以便求随机值
+   userData->noiseTextureId = Create3DNoiseTexture ( 128, 50.0 );
+
+   // 粒子属性数据的初始化
+   for ( i = 0; i < NUM_PARTICLES; i++ )
+   {
+      Particle *particle = &particleData[i];
+      particle->position[0] = 0.0f;
+      particle->position[1] = 0.0f;
+      particle->velocity[0] = 0.0f;
+      particle->velocity[1] = 0.0f;
+      particle->size = 0.0f;
+      particle->curtime = 0.0f;
+      particle->lifetime = 0.0f;
+   }
+
+
+   // 创建两块帧缓冲区
+   glGenBuffers ( 2, &userData->particleVBOs[0] );
+
+   for ( i = 0; i < 2; i++ )
+   {
+      glBindBuffer ( GL_ARRAY_BUFFER, userData->particleVBOs[i] );
+      glBufferData ( GL_ARRAY_BUFFER, sizeof ( Particle ) * NUM_PARTICLES, particleData, GL_DYNAMIC_COPY );
+   }
+
+   return TRUE;
+```
+
+#### 粒子生成过程
+
+```c
+   ...
+   //Source
+   GLuint srcVBO = userData->particleVBOs[ userData->curSrcIndex ];
+   //Destination
+   GLuint dstVBO = userData->particleVBOs[ ( userData->curSrcIndex + 1 ) % 2 ];
+   glUseProgram ( userData->emitProgramObject );
+
+   // 源缓冲区设置 Vertex 属性
+   SetupVertexAttributes ( esContext, srcVBO );
+
+   // Set transform feedback buffer 设置 变换反馈 的缓冲区
+   glBindBuffer ( GL_TRANSFORM_FEEDBACK_BUFFER, dstVBO );
+   glBindBufferBase ( GL_TRANSFORM_FEEDBACK_BUFFER, 0, dstVBO );
+
+   // Turn off rasterization - we are not drawing 关闭光栅化
+   glEnable ( GL_RASTERIZER_DISCARD );
+
+  // ### 粒子的生成流程,设置 Uniform，绑定 3D噪音Texture
+  ...
+  
+  // Emit particles using transform feedback
+   glBeginTransformFeedback ( GL_POINTS );
+   glDrawArrays ( GL_POINTS, 0, NUM_PARTICLES );
+   glEndTransformFeedback();
+
+   // 创建同步对象，确保上面的生成完成 Create a sync object to ensure transform feedback results are completed before the draw that uses them.
+   userData->emitSync = glFenceSync ( GL_SYNC_GPU_COMMANDS_COMPLETE, 0 );
+   
+   // 清空各种绑定
+   ...
+   
+   // 生成完成后，更替 index
+   userData->curSrcIndex = ( userData->curSrcIndex + 1 ) % 2;
+```
