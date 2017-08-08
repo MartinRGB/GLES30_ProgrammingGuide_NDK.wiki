@@ -10,13 +10,13 @@
 
 这个案例中的构思是：分配两个 VBO 保存粒子数据，算法在两个 VBO 中切换，步骤如下：
 
-1.每一 frame 中，选择某一个 VBO 作为输入，绑定为 GL_ARRAY_BUFFER，输出绑定为 GL_TRANSFORM_FEEDBACK_BUFFER。
+1.每一 frame 中，选择某一个 VBO 作为输入，绑定为 `GL_ARRAY_BUFFER`，输出绑定为 `GL_TRANSFORM_FEEDBACK_BUFFER`。
 
-2.启用 GL_RASTERIZER_DISCARD,不绘制片段
+2.启用 `GL_RASTERIZER_DISCARD`,不绘制片段
 
 3.顶点着色器生成新粒子到 变换反馈 VBO 中，将现有粒子原封不动复制到其中。
 
-4.禁用 GL_RASTERIZER_DISCARD，开始绘制
+4.禁用 `GL_RASTERIZER_DISCARD`，开始绘制
 
 5.粒子渲染到 FBO
 
@@ -26,7 +26,7 @@
 
 
 
-#### 粒子的生成的初始化
+#### 1.粒子的生成的初始化
 
 粒子生成部分，利用传入的 3D 噪音生成随机数值，设置速度、位置、大小、当前时间、寿命，并设置为变换反馈属性，注意：输出变量必须在**链接程序对象之前标记为用于变量反馈**
 
@@ -62,7 +62,7 @@
    }
 ```
 
-#### 粒子绘制初始化
+#### 2.粒子绘制初始化
 
 完成粒子绘制部分，初始化变换反馈 index，初始化粒子所有属性，读取粒子的材质图，读取 3D 噪音作为随机量，并且创建两块 FBO
 
@@ -120,7 +120,17 @@ Particle particleData[ NUM_PARTICLES ];
    return TRUE;
 ```
 
-#### 粒子生成过程
+#### 3.粒子生成过程
+
+使用 `glBindBufferBase` 绑定到 `GL_TRANSFORM_FEEDBACK_BUFFER` 目标。
+
+禁用光栅化来不绘制任何片段，只是执行着色器流程，把 vertex shader 中的属性输出到 VBO，这一过程中。
+
+调用 `glBeginTransformFeedback(GL_POINTS)` 启动变换反馈渲染，直到 `glEndTransformFeedback`
+
+为了结果完成后再传入，我们使用了同步对象 `glFence()`
+
+
 
 ```c
    ...
