@@ -23,9 +23,11 @@ void main() {
 Frag:
 
 ```glsl
+void main() {
     vec2 texcoord = mod(floor(v_st * float(u_frequency *2)),2.0);
     float delta = abs(texcoord.x - texcoord.y);
     gl_FragColor = mix(vec4(0.,1.,0.,1.),vec4(1.,0.,0.,1.),delta);
+}
 ```
 
 #### 抗锯齿
