@@ -4,15 +4,15 @@
 
 **漫反射光照计算**
 
-![](http://upload-images.jianshu.io/upload_images/2841821-6eb78d23bed52023.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/light1.png?raw=true)
 
 漫反射光照颜色 = 光照强度 光照颜色 cos(光照与法线夹角)
 
 **镜面反射-Phong**
 
-![](http://upload-images.jianshu.io/upload_images/2841821-bc748810187c2454.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/light2.png?raw=true)
 
-![](http://upload-images.jianshu.io/upload_images/2841821-99b6f6346f32d272.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/light3.png?raw=true)
 
 镜面反射特性：当R与V重合时光照最强，稍微有一点偏差就会有很大的衰减。
 
@@ -24,7 +24,7 @@
 
 **镜面反射-BlinnPhong**
 
-![](http://upload-images.jianshu.io/upload_images/2841821-a0fa2844bb0c2c8d.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/light4.png?raw=true)
 
 镜面反射光照颜色 = pow(dot(H, N), 光照颜色)
 
@@ -34,7 +34,7 @@
 
 **简易顶点平行光-Directional Light**: 参考 8.2.2
 
-![](https://www.tomdalling.com/images/posts/modern-opengl-08/directional-light.jpg)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/light5.jpg?raw=true)
 
 方向光，也叫平行光，是一个距离被照明物体无限远的光源，比如太阳光。由于距离物体无限远，所以方向光的光线都是平行的，照明方向向量是一个常量，不需要逐顶点计算。
 
@@ -77,7 +77,7 @@ vec4 compute_color(vec3 normal)
 
 **简易顶点聚光-SpotLight** 参考 8.2.3
 
-![](https://www.tomdalling.com/images/posts/modern-opengl-08/cone-direction-angle.jpg)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/light6.jpg?raw=true)
 ![](https://raw.githubusercontent.com/MartinRGB/GLES30_ProgrammingGuide_NDK/master/Chapter8_2_3_VertexShader_SpotLight/art/screenshot.png)
 
 聚光灯兼具位置和方向，所以兼具**光线距离衰减**和**光轴中心角度衰减**
@@ -90,7 +90,7 @@ vec4 compute_color(vec3 normal)
 `距离衰减 = 1/(k0 + k1*||VPlight|| + k2*||VPlight||`
 
 
-![](https://imdoingitwrong.files.wordpress.com/2012/01/light_attenuation_montecarlo.png)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/light7.png?raw=true)
 参考：
 [Light attenuation](https://imdoingitwrong.wordpress.com/2011/01/31/light-attenuation/)
 
