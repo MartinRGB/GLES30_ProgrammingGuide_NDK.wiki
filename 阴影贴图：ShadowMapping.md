@@ -10,7 +10,7 @@
 
 整体使用渐进过滤方式采样深度纹理，形成软件阴影。
 
-#### 首先解释正交投影和透视投影的区别
+### 首先解释正交投影和透视投影的区别
 
 Ortho:
 
@@ -20,7 +20,7 @@ Perspective:
 
 ![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/perspective.jpeg?raw=true)
 
-#### 其次了解图片内核(kernel in image processing)的概念
+### 其次了解图片内核(kernel in image processing)的概念
 
 [Kernel (image processing)](https://en.wikipedia.org/wiki/Kernel_(image_processing))
 
