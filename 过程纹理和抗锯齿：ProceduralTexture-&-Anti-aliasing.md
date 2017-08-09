@@ -32,8 +32,6 @@ void main() {
 
 #### 抗锯齿
 
-[AA](http://shaderfrog.com/app/view/1673)
-
 为了防止抗锯齿，需要估计像素覆盖区域的平均纹理值。OpenGL ES 包含了导数函数 `dFdx` `dFdy` 计算 函数在 x y 的变化率，称之为 **梯度向量**。`fwidth` 可以计算出梯度向量的幅度。
 
 在上个粒子中，可以用 fwidth计算出v_st.x v_st.y的过滤宽度
@@ -43,6 +41,8 @@ void main() {
 1.w < k/2，不产生锯齿,使用 smoothstep 在真正的函数和平均值之间渐变。
 
 2.w > k/2 会产生锯齿，使用函数平均值。
+
+[AA](http://shaderfrog.com/app/view/1673)
 
 Frag:
 
