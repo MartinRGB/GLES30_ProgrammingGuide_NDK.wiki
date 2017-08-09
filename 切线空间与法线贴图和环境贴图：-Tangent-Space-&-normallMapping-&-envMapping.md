@@ -7,8 +7,8 @@ Generally speaking, a Normal vector represents the direction pointing directly "
 A Tangent vector is typically regarded as one vector that exists within the surface's plane (for a flat surface) or which lies tangent to a reference point on a curved surface (ie. if a flat plane were constructed with the same normal from the reference point, the tangent vector would be coplanar with that plane).
 
 The concept of a Binormal vector is a bit more complex; in computer graphics, it generally refers to a Bitangent vector (reference here), which is effectively the "other" tangent vector for the surface, which is orthogonal to both the Normal vector and the chosen Tangent vector.
-![](https://i.stack.imgur.com/tAQNN.png)
-![](https://i.stack.imgur.com/i3jRFm.png)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/Chapter14_1_PerFragLighting/art/1.png?raw=true)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/Chapter14_1_PerFragLighting/art/2.png?raw=true)
 
 
 
@@ -46,7 +46,7 @@ At this point, B', T' and N probably won't be perpendicular, so calculate T=B'×
 
 ### 法线贴图
 
-![](https://learnopengl.com/img/advanced-lighting/normal_mapping_normal_map.png)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/Chapter14_1_PerFragLighting/art/3.png?raw=true)
 
 利用法线贴图存储纹理法线，能够提升效率并获取更多细节，法线贴图中，颜色通道(r,g,b)对应着切线空间中的（t,b,n)，从而计算光照。
 
