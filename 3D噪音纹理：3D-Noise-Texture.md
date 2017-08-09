@@ -119,7 +119,7 @@ static float glattice3D ( int ix, int iy, int iz, float fx, float fy, float fz )
 }
 ```
 
-#### 构建 Noise3D 函数,传入 xyz 位置值，利用 `glattice3D晶格化3D` 中噪音值的 `lerp()插值计算`，返送一个 噪音浮点值
+#### 5.构建 Noise3D 函数,传入 xyz 位置值，利用 `glattice3D晶格化3D` 中噪音值的 `lerp()插值计算`，返送一个标量噪音浮点值
 
 ```c
 //
@@ -168,3 +168,169 @@ float noise3D ( float *f )
    return lerp ( wz, vz0, vz1 );;
 }
 ```
+
+### 二、使用噪音
+
+#### 1.创建3D噪音材质
+
+```c
+void Create3DNoiseTexture ( ESContext *esContext )
+{
+   UserData *userData = ( UserData * ) esContext->userData;
+   int textureSize = 64; // Size of the 3D nosie texture
+   float frequency = 5.0f; // Frequency of the noise.
+   GLfloat *texBuf = ( GLfloat * ) malloc ( sizeof ( GLfloat ) * textureSize * textureSize * textureSize );
+   GLubyte *texBufUbyte = ( GLubyte * ) malloc ( sizeof ( GLubyte ) * textureSize * textureSize * textureSize );
+   int x, y, z;
+   int index = 0;
+   float min = 1000;
+   float max = -1000;
+   float range;
+
+   initNoiseTable();
+
+   for ( z = 0; z < textureSize; z++ )
+   {
+      for ( y = 0; y < textureSize; y++ )
+      {
+         for ( x = 0; x < textureSize; x++ )
+         {
+            float noiseVal;
+            float pos[3] = { ( float ) x / ( float ) textureSize, ( float ) y / ( float ) textureSize, ( float ) z  / ( float ) textureSize };
+            pos[0] *= frequency;
+            pos[1] *= frequency;
+            pos[2] *= frequency;
+            noiseVal = noise3D ( pos );
+
+            if ( noiseVal < min )
+            {
+               min = noiseVal;
+            }
+
+            if ( noiseVal > max )
+            {
+               max = noiseVal;
+            }
+
+            texBuf[ index++ ] = noiseVal;
+         }
+      }
+   }
+
+   // Normalize to the [0, 1] range
+   range = ( max - min );
+   index = 0;
+
+   for ( z = 0; z < textureSize; z++ )
+   {
+      for ( y = 0; y < textureSize; y++ )
+      {
+         for ( x = 0; x < textureSize; x++ )
+         {
+            float noiseVal = texBuf[index];
+            noiseVal = ( noiseVal - min ) / range;
+            texBufUbyte[index++] = ( GLubyte ) ( noiseVal * 255.0f );
+         }
+      }
+   }
+
+   glGenTextures ( 1, &userData->textureId );
+   glBindTexture ( GL_TEXTURE_3D, userData->textureId );
+   glTexImage3D ( GL_TEXTURE_3D, 0, GL_R8, textureSize, textureSize, textureSize, 0,
+                  GL_RED, GL_UNSIGNED_BYTE, texBufUbyte );
+
+   glTexParameteri ( GL_TEXTURE_3D, GL_TEXTURE_MIN_FILTER, GL_LINEAR );
+   glTexParameteri ( GL_TEXTURE_3D, GL_TEXTURE_MAG_FILTER, GL_LINEAR );
+   glTexParameteri ( GL_TEXTURE_3D, GL_TEXTURE_WRAP_S, GL_MIRRORED_REPEAT );
+   glTexParameteri ( GL_TEXTURE_3D, GL_TEXTURE_WRAP_T, GL_MIRRORED_REPEAT );
+   glTexParameteri ( GL_TEXTURE_3D, GL_TEXTURE_WRAP_R, GL_MIRRORED_REPEAT );
+
+   glBindTexture ( GL_TEXTURE_3D, 0 );
+
+   free ( texBuf );
+   free ( texBufUbyte );
+}
+```
+
+#### 2.撰写着色器
+
+非常类似于雾化的着色器，复习一下：
+
+1.雾化需要两个输入 像素到眼睛的距离(u_eyePos) 以及 雾化颜色(u_fogColor)。除此之外，还要提供雾化覆盖的最小和最大范围
+
+2.线性雾化因子公式 Factor = (MaxDist - EyeDist)/(MaxDist - MinDist)，然后用 Factor 乘以雾化颜色，最后和总体颜色进行线性插值
+
+这个案例中，主要是用 3DNoise 纹理扭曲雾化因子，着色器根据实际计算 3D纹理坐标，放入 noiseCoord，3D纹理的包装方法 `GL_MIRRORED_REPEAT` 保证了噪音体可以循环滚动。(s,t)为纹理坐标，r基于时间——因此纹理在时间内循环。
+
+3D纹理是单通道 `GL_R8` 纹理，因此使用 RGB 任何一个通道就可以。然后利用计算好的 fogFactor 在 雾化颜色 和 基本颜色 之间插值
+
+**3D纹理性能开销比较小，能够体现较好的视觉效果，可以应用到尘埃、波浪效果中，因此非常重要**
+
+vert:
+
+```glsl
+#version 300 es                             
+uniform mat4 u_mvpMatrix;                   
+uniform mat4 u_mvMatrix;                    
+layout(location = 0) in vec4 a_position;    
+layout(location = 1) in vec4 a_color;       
+layout(location = 2) in vec2 a_texCoord;    
+out vec4 v_color;                           
+out vec2 v_texCoord;                        
+out vec4 v_eyePos;                          
+void main()                                 
+{                                           
+   // Transform vertex to view-space        
+   v_eyePos = u_mvMatrix * a_position;      
+   v_color = a_color;                       
+   v_texCoord = a_texCoord;                 
+   gl_Position = u_mvpMatrix * a_position;  
+}           
+```
+
+frag:
+
+```glsl
+#version 300 es                                   
+precision mediump float;                          
+uniform mediump sampler3D s_noiseTex;             
+uniform float u_fogMaxDist;                       
+uniform float u_fogMinDist;                       
+uniform vec4  u_fogColor;                         
+uniform float u_time;                             
+in vec4 v_color;                                  
+in vec2 v_texCoord;                               
+in vec4 v_eyePos;                                 
+layout(location = 0) out vec4 outColor;           
+                                                  
+float computeLinearFogFactor()                    
+{                                                 
+  float factor;                                   
+  // Compute linear fog equation
+  // 计算像素到眼睛的距离                  
+  float dist = distance( v_eyePos,                
+                 vec4( 0.0, 0.0, 0.0, 1.0 ) );
+  // 求出雾化因子    
+  factor = (u_fogMaxDist - dist) /                
+           (u_fogMaxDist - u_fogMinDist );        
+  // Clamp in the [0,1] range                     
+  factor = clamp( factor, 0.0, 1.0 );             
+  return factor;                                  
+}                                                 
+                                                  
+void main( void )                                 
+{                                                 
+  float fogFactor = computeLinearFogFactor();
+  // 设置3D纹理的 str 坐标，让纹理随着时间滚动     
+  vec3 noiseCoord =                               
+     vec3( v_texCoord.xy - u_time, u_time );
+  // 使用3D纹理生成的噪音扭曲雾化因子      
+  fogFactor -=                                    
+     texture(s_noiseTex, noiseCoord).r * 0.25;    
+  fogFactor = clamp(fogFactor, 0.0, 1.0);         
+  vec4 baseColor = v_color;                       
+  outColor = baseColor * fogFactor +              
+            u_fogColor * (1.0 - fogFactor);       
+}                       
+```
+
