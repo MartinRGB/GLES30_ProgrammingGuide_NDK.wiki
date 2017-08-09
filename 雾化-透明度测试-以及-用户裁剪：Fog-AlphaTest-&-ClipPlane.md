@@ -2,9 +2,9 @@
 
 为了避免几何体突现的状况，可以考虑使用雾化：
 
-1.雾化需要两个输入 `像素到眼睛的距离(u_eyePos)` 以及 `雾化颜色(u_fogColor)`。除此之外，还要提供雾化覆盖的最小和最大就反胃
+1.雾化需要两个输入 `像素到眼睛的距离(u_eyePos)` 以及 `雾化颜色(u_fogColor)`。除此之外，还要提供雾化覆盖的最小和最大范围
 
-2.线性雾化因子公式 Factor = (MaxDist - EyeDist)/(MaxDist - MinDist)，然后用 Factor 乘以雾化意思呢，最后和总体颜色进行线性插值
+2.线性雾化因子公式 Factor = (MaxDist - EyeDist)/(MaxDist - MinDist)，然后用 Factor 乘以雾化颜色，最后和总体颜色进行线性插值
 
 例：
 
