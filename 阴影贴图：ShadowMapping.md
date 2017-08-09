@@ -259,7 +259,8 @@ void main()
 {                                                              
    // 3x3 kernel with 4 taps per sample, effectively 6x6 PCF  
    // 3x3 核心过滤，增加 PCF 效果，然后平均采样结果，如果为0，渲染为黑色 
-   float sum = 0.0;                                            
+   // 结合上面的 Kernel 只是，我们看到，利用深度检测，x、y 遍历，向 lookup 中添加点，最后平均
+   float sum = 0.0;                                             
    float x, y;                                                 
    for ( x = -2.0; x <= 2.0; x += 2.0 )                        
       for ( y = -2.0; y <= 2.0; y += 2.0 )                     
