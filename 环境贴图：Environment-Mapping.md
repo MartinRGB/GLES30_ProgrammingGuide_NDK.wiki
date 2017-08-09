@@ -2,7 +2,7 @@
 
 #### 简单纹理环境贴图
 
-![](https://upload.wikimedia.org/wikipedia/commons/6/67/Cube_mapped_reflection_example.jpg)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/envMap.jpg?raw=true)
 
 通过使用 `reflect` 内置函数，输入 `眼睛|摄像机的向量` 和 `法向量`，生成 `反射向量`，然后使用这个向量在2D纹理中进行索引。
 
