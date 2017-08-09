@@ -20,6 +20,22 @@ Perspective:
 
 ![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/perspective.jpeg?raw=true)
 
+#### 其次了解图片内核(kernel in image processing)的概念
+
+[Kernel (image processing)](https://en.wikipedia.org/wiki/Kernel_(image_processing))
+
+[Image Kernels Explained Visually](http://setosa.io/ev/image-kernels/)
+
+Kernel 图像合成的一些规则
+
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/imagekernel1.jpeg?raw=true)
+
+3x3 PCF 采样的原理
+
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/imagekernel2.jpeg?raw=true)
+
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/imagekernel3.jpeg?raw=true)
+
 ### 一、光源渲染记录深度值
 
 #### 1.从光源建立 MVP 矩阵
@@ -186,11 +202,17 @@ Perspective:
 
 #### 2.渲染场景
 
+[Shadow Mapping in OpenGL and GLSL](http://www.sunandblackcat.com/tipFullView.php?l=eng&topicid=34)
+
 在顶点着色器中，两次顶点变换:
 
 1.使用从眼睛位置创建的 MVP 矩阵，记录在 gl_Position 中
 
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/sm_2nd_pass.jpg?raw=true)
+
 2.使用从光源位置创建的 MVP 矩阵，记录在 v_shadowCoord 中
+
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/sm_1st_pass.jpg?raw=true)
 
 ```glsl
 #version 300 es                                   
@@ -212,6 +234,8 @@ void main()
 ```
 
 在片段着色器中，使用 v_shadowCoord 和 textureProj 调用采样阴影贴图来检测片段是否在阴影中。
+
+
 
 ```glsl
 #version 300 es                                                
