@@ -16,9 +16,11 @@
 
 ### 导数：
 
-![](https://gss3.bdstatic.com/7Po3dSag_xI4khGkpoWK1HF6hhy/baike/c0%3Dbaike80%2C5%2C5%2C80%2C26/sign=41f59b3adcb44aed4d43b6b6d275ec64/2fdda3cc7cd98d10c6049441273fb80e7aec90ea.jpg)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/Derivative.jpeg?raw=true)
 
 导数（Derivative）是微积分中的重要基础概念。当函数y=f(x)的自变量x在一点x0上产生一个增量Δx时，函数输出值的增量Δy与自变量增量Δx的比值在Δx趋于0时的极限a如果存在，a即为在x0处的导数，记作f'(x0)或df(x0)/dx。
 导数是函数的局部性质。一个函数在某一点的导数描述了这个函数在这一点附近的变化率。如果函数的自变量和取值都是实数的话，函数在某一点的导数就是该函数所代表的曲线在这一点上的切线斜率。
 
-![](https://gss3.bdstatic.com/-Po3dSag_xI4khGkpoWK1HF6hhy/baike/s%3D379/sign=8782117d0be9390152028b3942ed54f9/8cb1cb1349540923260fca239858d109b3de490d.jpg)
+可以进一步参考 ES 3.0 中 `dFdx` `dFdy` `fWidth`等内置函数
+
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/Derivative2.png?raw=true)
