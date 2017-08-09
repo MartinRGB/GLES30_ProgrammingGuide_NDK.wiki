@@ -254,6 +254,8 @@ void Create3DNoiseTexture ( ESContext *esContext )
 
 #### 2.撰写着色器
 
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/Chapter14_7_Noise3D/art/noise3D.gif?raw=true)
+
 非常类似于雾化的着色器，复习一下：
 
 1.雾化需要两个输入 像素到眼睛的距离(u_eyePos) 以及 雾化颜色(u_fogColor)。除此之外，还要提供雾化覆盖的最小和最大范围
@@ -333,4 +335,3 @@ void main( void )
             u_fogColor * (1.0 - fogFactor);       
 }                       
 ```
-
