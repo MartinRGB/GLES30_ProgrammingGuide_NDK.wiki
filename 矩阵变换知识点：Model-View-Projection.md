@@ -8,7 +8,7 @@
 
 1. 第一步，构建，Model-View Matrix,这里有一个[链接](http://www.songho.ca/opengl/gl_transform.html#example1)，非常清晰的给出了 `ModelView Matrix` 的概念。
 
-![](http://www.songho.ca/opengl/files/gl_transform01.png)
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/modelView.png?raw=true)
 
 **模型矩阵** : 将顶点坐标转换为世界坐标系（笛卡尔 3D 坐标系)
 
@@ -30,7 +30,7 @@ esRotate ( &modelview, userData->angle, 1.0, 0.0, 1.0 );
 
 2. 第二步，将 MV 矩阵转换为屏幕中的投影矩阵,这里有一个[链接](http://www.songho.ca/opengl/gl_transform.html#example2)，非常清晰的给出了 `Projection Matrix` 的概念。
 
-![](http://www.songho.ca/opengl/files/gl_transform06.png) 
+![](https://github.com/MartinRGB/GLES30_ProgrammingGuide_NDK/blob/master/art/Projection.png?raw=true) 
 
 **投影矩阵** ： 将眼睛坐标转换为裁剪坐标 
  
